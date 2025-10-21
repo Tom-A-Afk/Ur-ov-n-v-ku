@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Age Clock</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans:opsz,wght@9..14,400;9..14,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <!-- FlipClock CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flipclock/0.7.8/flipclock.css">
+  <script type="importmap">
+  {
+    "imports": {}
+  }
+  </script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Age Clock</h1>
+      <p class="subtitle">Enter your birth date/time — watch your age tick up in real time</p>
+    </header>
+
+    <section class="controls" aria-label="Controls">
+      <label for="dob">Date & time of birth</label>
+      <input id="dob" type="datetime-local" aria-describedby="dob-help">
+      <div id="dob-help" class="help">Leave blank to use today's date for testing.</div>
+      <label for="life-exp" style="margin-left:8px;font-weight:600;color:var(--accent)">Life expectancy (years)</label>
+      <input id="life-exp" type="number" min="1" max="150" value="80" style="width:72px;padding:8px 10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+      <div class="buttons">
+        <button id="start">Start</button>
+        <button id="pause">Pause</button>
+        <button id="reset">Reset</button>
+        <button id="what-btn" title="Open related site">what has happed</button>
+      </div>
+    </section>
+
+    <section class="clock" aria-live="polite">
+      <div class="flip-group">
+        <div class="label">Years</div>
+        <div id="years-flip" class="flipclock"></div>
+      </div>
+      <div class="flip-group">
+        <div class="label">Time (HH:MM:SS)</div>
+        <div id="time-flip" class="flipclock"></div>
+      </div>
+
+      <div class="flip-group">
+        <div class="label">Until next birthday (DD:HH:MM:SS)</div>
+        <div id="next-flip" class="flipclock"></div>
+      </div>
+
+      <div class="flip-group">
+        <div class="label">Estimated years until death</div>
+        <div id="death-flip" class="flipclock"></div>
+      </div>
+
+      <div class="age-row small" id="total-ms">Total milliseconds: —</div>
+    </section>
+
+    <footer class="credits">
+      <small>Precision updates every 50ms. Timezone uses local time.</small>
+    </footer>
+  </main>
+
+  <!-- FlipClock JS (CDN) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flipclock/0.7.8/flipclock.min.js"></script>
+  <script src="script.js" type="module"></script>
+</body>
+</html>

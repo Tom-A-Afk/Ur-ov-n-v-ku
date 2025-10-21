@@ -1,0 +1,88 @@
+:root{
+  --bg: #ffffff;
+  --fg: #111;
+  --muted:#666;
+  --accent:#222;
+  font-family: "Cal Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  display:flex;
+  min-height:100vh;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+.app{
+  width:100%;
+  max-width:720px;
+}
+header h1{
+  margin:0 0 6px;
+  font-weight:700;
+  letter-spacing:-0.02em;
+  font-size:28px;
+}
+.subtitle{margin:0 0 18px;color:var(--muted)}
+
+.controls{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.controls label{font-weight:600;color:var(--accent)}
+.controls input[type="datetime-local"]{
+  padding:8px 10px;
+  border:1px solid #ddd;
+  border-radius:6px;
+  font-size:14px;
+}
+.buttons{display:flex;gap:8px}
+button{
+  background:#111;
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+}
+button[disabled]{opacity:.5;cursor:default}
+
+.clock{
+  border-top:1px solid #eee;
+  padding-top:18px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.flip-group{display:flex;flex-direction:column;gap:8px}
+.flip-group .label{font-weight:700;color:var(--muted);font-size:12px}
+.flipclock-wrapper, .flipclock{width:auto}
+.flipclock-wrapper{
+    transform: scale(0.52);
+    transform-origin: left top;
+    display:inline-block;
+    margin-right:6px;
+}
+.flipclock .digit, .flipclock .flip{
+    margin:0 2px;
+    line-height:1;
+}
+.flipclock{background:transparent;border:none;padding:0}
+.flipclock ul{background:transparent}
+
+.age-row{
+  font-size:20px;
+  font-weight:700;
+}
+.age-row.small{font-size:12px;font-weight:500;color:var(--muted)}
+
+.credits{margin-top:14px;color:var(--muted)}
